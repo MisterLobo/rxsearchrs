@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "RX Search",
+  "version": "0.1.0",
+  "description": "Search web pages with Regular Expressions",
+  "permissions": ["scripting", "tabs"],
+  "background": {
+    "service_worker": "lib/worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/content.iife.js"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self';"
+  }
+}
