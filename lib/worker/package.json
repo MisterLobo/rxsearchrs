@@ -1,0 +1,5 @@
+{
+  "name": "worker",
+  "module": "worker.ts",
+  "type": "module"
+}
